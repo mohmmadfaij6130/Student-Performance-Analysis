@@ -1,0 +1,25 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}StudentPro{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head><body>
+<div class="shell">
+<aside class="sidebar">
+<a class="brand" href="{{ url_for('dashboard') }}"><span class="brand-mark">S</span><span><b>StudentPro</b><small>Performance Analytics</small></span></a>
+<div class="menu-label">WORKSPACE</div>
+<nav>
+<a class="{% if request.endpoint == 'dashboard' %}active{% endif %}" href="{{ url_for('dashboard') }}">▦ <span>Dashboard</span></a>
+<a class="{% if request.endpoint == 'add_student' %}active{% endif %}" href="{{ url_for('add_student') }}">＋ <span>Add student</span></a>
+<a class="{% if request.endpoint == 'search_student' %}active{% endif %}" href="{{ url_for('search_student') }}">⌕ <span>Search students</span></a>
+<a class="{% if request.endpoint == 'analytics' %}active{% endif %}" href="{{ url_for('analytics') }}">▥ <span>Analytics</span></a>
+</nav>
+<div class="side-note"><span class="side-avatar">SP</span><span><b>Admin workspace</b><small>Local project</small></span></div>
+</aside>
+<main class="main">
+<header class="topbar"><div><span class="eyebrow">STUDENT MANAGEMENT</span><h1>{% block page_title %}Dashboard{% endblock %}</h1></div><a class="button primary" href="{{ url_for('add_student') }}">＋ Add student</a></header>
+{% with messages = get_flashed_messages(with_categories=true) %}{% if messages %}<div class="flash-wrap">{% for category,message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}</div>{% endif %}{% endwith %}
+{% block content %}{% endblock %}
+<footer>StudentPro · Student Performance Analysis System</footer>
+</main></div></body></html>

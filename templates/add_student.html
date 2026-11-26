@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Add student | StudentPro{% endblock %}{% block page_title %}Add student{% endblock %}
+{% block content %}
+<section class="form-panel"><div class="form-intro"><span class="eyebrow">NEW RECORD</span><h2>Student information</h2><p>Enter the student's details and marks for all five subjects.</p></div>
+<form method="post" class="student-form">
+<div class="form-section"><span class="step">01</span><div><b>Personal details</b><small>Basic student information</small></div></div>
+<div class="form-grid">
+<label>Student ID<input name="student_id" required maxlength="40" placeholder="e.g. S26CSEU2601" value="{{ form.get('student_id','') }}"></label>
+<label>Student name<input name="name" required maxlength="100" placeholder="Full name" value="{{ form.get('name','') }}"></label>
+</div>
+<div class="form-section"><span class="step">02</span><div><b>Academic marks</b><small>Enter marks from 0 to 100</small></div></div>
+<div class="form-grid">{% for subject in subjects %}<label>{{ subject }}<div class="mark-input"><input type="number" name="{{ subject }}" min="0" max="100" step="0.01" required placeholder="0–100" value="{{ form.get(subject,'') }}"><span>/ 100</span></div></label>{% endfor %}</div>
+<div class="form-actions"><a class="button secondary" href="{{ url_for('dashboard') }}">Cancel</a><button class="button primary" type="submit">Save student →</button></div>
+</form></section>
+{% endblock %}
